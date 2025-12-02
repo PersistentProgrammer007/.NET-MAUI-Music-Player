@@ -1,0 +1,23 @@
+<resources><color name="colorPrimary">#512BD4</color><color name="colorPrimaryDark">#2B0B98</color><color name="colorAccent">#2B0B98</color><color name="splash_orange">#FFA500</color></resources><!-- old styles.xml ~ not working
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	 Splash theme 
+<style name="Maui.SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
+	Android 12+ system splash
+
+	<item name="android:windowSplashScreenBackground">@drawable/splash_bg</item>
+
+	<item name="android:windowSplashScreenAnimatedIcon">@null</item>
+	used before: @mipmap/appicon 
+
+
+	 Optional: background behind the window (used pre‑Android 12) 
+	<item name="android:windowBackground">@android:color/white</item>
+
+</style>
+
+
+
+</resources>
+-->
