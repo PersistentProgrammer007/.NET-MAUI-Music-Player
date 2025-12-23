@@ -42,6 +42,9 @@ namespace Music_Player.ViewModel
         [ObservableProperty]
         double sliderDuration;
 
+        private GetAudioFiles androidAudio;
+        private GeminiBot bot;
+
         public MainViewModel()
         {
 
@@ -55,8 +58,15 @@ namespace Music_Player.ViewModel
 
             CurrentTrackImage = CurrentTrackImage = ImageSource.FromFile("no_album_art.png");
 
+            androidAudio = new GetAudioFiles();
+            bot = new GeminiBot();
 
-            GetAudioFiles androidAudio = new GetAudioFiles();
+            LoadAudioTracks();
+   
+        }
+
+        private void LoadAudioTracks()
+        {
 
 #if ANDROID
 
@@ -67,15 +77,41 @@ namespace Music_Player.ViewModel
             {
                 track.TrackNumber = i;
                 track.MusicSource = androidAudio.GetMusicImageAndroid(track.contentURI);
-
+                
                 Tracks.Add(track);
                 i++;
             }
-
 #endif
 
-            Console.WriteLine();
-            
+        }
+
+        [RelayCommand]
+        public async void loadMusicInfo(string musicTitle)
+        {
+
+            // bot.MusicName = current selected music name
+            // string response = await bot.Communicate()
+
+            // info variable 
+
+            if (string.IsNullOrEmpty(musicTitle))
+            {
+                Application.Current.MainPage.DisplayAlert("Something is wrong with the internet", "Can't load information", "ok");
+                return;
+            }
+            //else
+            //{
+            //    Application.Current.MainPage.DisplayAlert("Information wait", $"info: {musicTitle}", "ok");
+
+            //}
+
+            bot.MusicName = musicTitle;
+
+            Application.Current.MainPage.DisplayAlert("Information is being loaded", "Please wait a bit", "Ok");
+            string response = await bot.Communicate();
+
+            Application.Current.MainPage.DisplayAlert("Music Info: ", response, "OK");
+
         }
 
         [ObservableProperty]

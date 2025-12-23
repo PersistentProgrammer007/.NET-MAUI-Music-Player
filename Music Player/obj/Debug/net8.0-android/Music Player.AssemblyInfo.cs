@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Music Player")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+41f238ca37aae9ab0a3b8492dd01508e3ba2ec10")]
 [assembly: System.Reflection.AssemblyProductAttribute("Music Player")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Music Player")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

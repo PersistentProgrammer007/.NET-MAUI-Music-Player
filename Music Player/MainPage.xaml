@@ -5,12 +5,16 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit" 
              xmlns:model="clr-namespace:Music_Player.Model"
              xmlns:viewmodel="clr-namespace:Music_Player.ViewModel"
-             x:DataType="viewmodel:MainViewModel">
+             x:DataType="viewmodel:MainViewModel"
+             x:Name="MusicPage">
     <!--Margin property order: left ,top, right, bottom. 2nd order: left/right , top/bottom -->
-    
-    <VerticalStackLayout  Spacing="5"
-                         >
-        
+
+    <VerticalStackLayout  Spacing="5">
+
+        <!-- <toolkit:AvatarView Text="Shrey" ImageSource="dotnet_bot.png" FontSize="20"></toolkit:AvatarView>--> 
+
+
+
         <Label Text="Music Player App" 
                Margin="0,15,0,0" 
                FontSize="30"
@@ -131,8 +135,25 @@
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="model:MusicTrack">
                             
-                            <Grid Padding="6" ColumnDefinitions="30,*,50" ColumnSpacing="4" Margin="0,2,0,0">
-                                <VisualStateManager.VisualStateGroups>
+                            <Grid Padding="6" ColumnDefinitions="30,*,50" ColumnSpacing="4" Margin="0,2,0,0"
+                                  >
+
+                                <Grid.Behaviors>
+                                    <toolkit:TouchBehavior
+                                       LongPressCommand="{Binding Source={x:Reference MusicPage}, Path=BindingContext.loadMusicInfoCommand}"
+                                       LongPressCommandParameter="{Binding Title}"
+                                       LongPressDuration="700" 
+                                       BindingContext="{Binding Source={x:Reference MusicTitleL} ,Path=BindingContext}"/>
+                                </Grid.Behaviors>
+
+                                <!--   <Grid.GestureRecognizers>
+                                    <toolkit:LongPressGestureRecognizer></toolkit:LongPressGestureRecognizer> 
+
+                                     <toolkit:TouchBehaviour></toolkit:TouchBehaviour> 
+                                    
+                                </Grid.GestureRecognizers>-->
+                                
+                                    <VisualStateManager.VisualStateGroups>
                                     <VisualStateGroup Name="CommonStates">
                                         <VisualState Name="Normal">
                                             <VisualState.Setters>
@@ -145,22 +166,24 @@
                                             </VisualState.Setters>
                                         </VisualState>
                                     </VisualStateGroup>
-                                </VisualStateManager.VisualStateGroups>
+                                    </VisualStateManager.VisualStateGroups>
 
-                                <Label Text="{Binding TrackNumber}" TextColor="Black"
+                                    <Label Text="{Binding TrackNumber}" TextColor="Black"
                                FontSize="15" VerticalTextAlignment="Center"
                                Grid.Column="0" Margin="10,0,0,0"/>
-                                
-                                <Label Text="{Binding Title}" TextColor="Black"
-                               FontSize="15" Grid.Column="1" HorizontalTextAlignment="Center"/>
-                                
-                                <Label Text="{Binding Duration}" TextColor="Black"
+
+                                    <Label Text="{Binding Title}" TextColor="Black"
+                               FontSize="15" Grid.Column="1" HorizontalTextAlignment="Center" x:Name="MusicTitleL"/>
+
+                                    <Label Text="{Binding Duration}" TextColor="Black"
                                FontSize="15" VerticalTextAlignment="Center"
                                Grid.Column="2" Margin="2" Padding="1"/>
 
-                                <BoxView Grid.Row="1" Grid.ColumnSpan="3"
+                                    <BoxView Grid.Row="1" Grid.ColumnSpan="3"
                                  HeightRequest="2" BackgroundColor="Black"
                                  VerticalOptions="End"/>
+
+                               
                             </Grid>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>

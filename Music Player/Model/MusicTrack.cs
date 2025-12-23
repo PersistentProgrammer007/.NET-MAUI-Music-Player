@@ -21,7 +21,7 @@ namespace Music_Player.Model
         // contentURI for Android 10+:
         public string contentURI { get; set; }
 
-        
+        //public string BasicInfo { get; set; }  // No need, as it will take time for each music name
 
     }
 }

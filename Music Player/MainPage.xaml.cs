@@ -2,7 +2,7 @@
 using CommunityToolkit.Maui.Views;
 using Music_Player.Services;
 using Music_Player.ViewModel;
-
+using System.Diagnostics;
 using System.Timers;
 
 namespace Music_Player
@@ -27,35 +27,6 @@ namespace Music_Player
 
             Player.MediaOpened += OnMediaOpened;
 
-            //timer = Application.Current.Dispatcher.CreateTimer();
-
-            //Player.MediaOpened += (s, e) => // elapsedSeconds - multiple timers problem: !!
-            //{
-
-            //    timer.Interval = TimeSpan.FromSeconds(1);
-
-            //    elapsedSeconds = 0;
-
-            //    Console.WriteLine("hi");
-
-            //    timer.Tick += (s2, e2) =>
-            //    {
-            //        if (Player.CurrentState == MediaElementState.Playing)
-            //        {
-            //            //TimeSpan t = Player.Position;
-
-            //            elapsedSeconds++;
-
-            //            string formatted = TimeSpan.FromSeconds(elapsedSeconds).ToString(@"mm\:ss");
-
-            //            viewModel.CurrentPosition = formatted;
-            //            viewModel.SliderPosition = elapsedSeconds;
-
-            //            //Console.WriteLine("hi");
-            //        }
-            //    };
-            //    timer.Start();
-            //};
 
             viewModel.OnPlayRequested += (s, e) =>
             {
@@ -117,6 +88,25 @@ namespace Music_Player
             };
 
         }
+
+        private Stopwatch _pressStopwatch = new Stopwatch();
+        private async void OnHold(object sender, EventArgs e)
+        {
+            // Start stopwatch when tapped
+            _pressStopwatch.Restart();
+
+            // Wait asynchronously for 800ms
+            await Task.Delay(800);
+
+            // If still pressed after 800ms, treat as long press
+            if (_pressStopwatch.ElapsedMilliseconds >= 800)
+            {
+                await DisplayAlert("Long Press", "You held the item for 800ms!", "OK");
+            }
+
+            _pressStopwatch.Stop();
+        }
+
 
         private void OnMediaOpened(object sender, EventArgs e)
         {
@@ -222,6 +212,8 @@ namespace Music_Player
             if (DeviceInfo.Platform != DevicePlatform.Android)
                 return;
 
+            
+
             if (DeviceInfo.Version.Major >= 13)
             {
                 status = await Permissions.CheckStatusAsync<ReadMediaAudio>();
@@ -229,7 +221,11 @@ namespace Music_Player
                 //Permissions.
 
                 if (status == PermissionStatus.Granted)
+                {
+                    //_vm.LoadAudioTracksAsync();
                     return;
+                }
+                    
 
                 bool showRationale = Permissions.ShouldShowRationale<ReadMediaAudio>();
 
@@ -272,7 +268,7 @@ namespace Music_Player
                          "Okay");
 
                 AppInfo.ShowSettingsUI();
-            }
+            } 
 
         }
 
